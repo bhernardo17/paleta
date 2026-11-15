@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paleta · extraia as cores de qualquer imagem</title>
+  <meta name="description" content="Suba uma imagem e receba a paleta de cores com HEX, contraste WCAG e exportação para CSS, Tailwind e JSON. Tudo roda no navegador." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>Paleta<span class="ponto">.</span></h1>
+    <p>Solte uma imagem e leve as cores dela para o código.</p>
+  </header>
+
+  <main>
+    <section class="entrada">
+      <label id="dropzone" class="dropzone" for="arquivo" tabindex="0">
+        <input id="arquivo" type="file" accept="image/*" hidden />
+        <img id="preview" alt="" hidden />
+        <span id="dica" class="dica">
+          <strong>Arraste uma imagem aqui</strong><br />
+          clique para escolher ou cole com Ctrl+V
+        </span>
+      </label>
+
+      <div class="controles">
+        <label for="qtd">Cores: <output id="qtdValor">6</output></label>
+        <input id="qtd" type="range" min="3" max="10" value="6" />
+        <button id="exemplo" type="button" class="botao-sec">Usar imagem de exemplo</button>
+      </div>
+    </section>
+
+    <section id="resultado" class="resultado" hidden>
+      <div id="faixa" class="faixa" aria-hidden="true"></div>
+      <ul id="cores" class="cores"></ul>
+
+      <div class="exportar">
+        <div class="abas" role="tablist">
+          <button role="tab" data-formato="css" aria-selected="true">CSS</button>
+          <button role="tab" data-formato="tailwind" aria-selected="false">Tailwind</button>
+          <button role="tab" data-formato="json" aria-selected="false">JSON</button>
+        </div>
+        <pre><code id="codigo"></code></pre>
+        <button id="copiarCodigo" type="button" class="botao">Copiar código</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    Nada sai do seu navegador. Feito por
+    <a href="https://github.com/bhernardo17" target="_blank" rel="noopener">Bhernardo Vieira</a>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

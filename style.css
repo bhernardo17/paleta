@@ -1,0 +1,125 @@
+:root {
+  --fundo: #f4f1ea;
+  --tinta: #1b1b1f;
+  --suave: #6b6a70;
+  --linha: #d9d4c7;
+  --destaque: #ff5b2e;
+  --raio: 14px;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--tinta);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo { padding: 48px 24px 16px; max-width: 980px; margin: 0 auto; width: 100%; }
+.topo h1 { font-size: clamp(48px, 9vw, 96px); margin: 0; letter-spacing: -0.04em; line-height: 0.9; }
+.topo .ponto { color: var(--destaque); }
+.topo p { color: var(--suave); font-size: 18px; margin: 12px 0 0; }
+
+main { max-width: 980px; margin: 0 auto; padding: 16px 24px 48px; width: 100%; flex: 1; }
+
+.entrada { display: grid; gap: 16px; }
+
+.dropzone {
+  border: 2px dashed var(--linha);
+  border-radius: var(--raio);
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: #fff8;
+  overflow: hidden;
+  position: relative;
+  transition: border-color .2s, background .2s;
+}
+.dropzone:hover, .dropzone:focus-visible, .dropzone.ativa { border-color: var(--destaque); background: #fff; outline: none; }
+.dropzone img { max-width: 100%; max-height: 360px; display: block; }
+.dica { text-align: center; color: var(--suave); line-height: 1.6; padding: 24px; }
+.dica strong { color: var(--tinta); font-size: 18px; }
+
+.controles { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.controles input[type="range"] { accent-color: var(--destaque); width: 180px; }
+
+.botao, .botao-sec {
+  font: inherit;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border: 1.5px solid var(--tinta);
+}
+.botao { background: var(--tinta); color: var(--fundo); }
+.botao-sec { background: transparent; color: var(--tinta); }
+.botao:hover, .botao-sec:hover { transform: translateY(-1px); }
+
+.resultado { margin-top: 32px; display: grid; gap: 24px; }
+
+.faixa { display: flex; height: 72px; border-radius: var(--raio); overflow: hidden; }
+.faixa div { transition: flex .4s ease; }
+
+.cores {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.cor {
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--linha);
+}
+.cor button {
+  all: unset;
+  display: block;
+  width: 100%;
+  height: 110px;
+  cursor: copy;
+  position: relative;
+}
+.cor button span {
+  position: absolute; bottom: 10px; left: 12px;
+  font-family: var(--mono); font-weight: 500; font-size: 15px;
+}
+.cor .info { padding: 10px 12px; font-size: 13px; color: var(--suave); display: grid; gap: 6px; }
+.cor .info code { font-family: var(--mono); color: var(--tinta); }
+.selos { display: flex; gap: 6px; flex-wrap: wrap; }
+.selo {
+  font-family: var(--mono); font-size: 11px;
+  padding: 2px 6px; border-radius: 6px;
+  border: 1px solid var(--linha);
+}
+.selo.ok { background: #e3f6e8; border-color: #b5e2c1; color: #1d6b35; }
+.selo.nao { background: #fbe9e6; border-color: #f0c2b8; color: #8a2b17; }
+
+.exportar { background: var(--tinta); color: var(--fundo); border-radius: var(--raio); padding: 16px; display: grid; gap: 12px; }
+.abas { display: flex; gap: 6px; }
+.abas button {
+  font: inherit; font-size: 14px;
+  background: transparent; color: #aaa; border: 1px solid #444;
+  border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.abas button[aria-selected="true"] { color: var(--tinta); background: var(--fundo); border-color: var(--fundo); }
+.exportar pre { margin: 0; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+.exportar .botao { background: var(--destaque); border-color: var(--destaque); color: #fff; justify-self: start; }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--tinta); color: var(--fundo);
+  padding: 10px 18px; border-radius: 999px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+footer { text-align: center; padding: 24px; color: var(--suave); font-size: 14px; }
+footer a { color: var(--tinta); }

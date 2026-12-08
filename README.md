@@ -7,6 +7,7 @@ Suba (ou cole com `Ctrl+V`) uma imagem e a Paleta devolve as cores dominantes co
 - **HEX e RGB** de cada cor, com um clique para copiar
 - **Proporção** de cada cor na imagem, mostrada numa faixa
 - **Contraste WCAG** de cada cor com texto branco e preto (selo verde a partir de 4.5:1, nível AA)
+- **Pares acessíveis**: combinações de texto e fundo da própria paleta com contraste de 4.5:1 ou mais, prontas para copiar em CSS
 - **Exportação** em variáveis CSS, `tailwind.config.js` ou JSON
 
 Tudo roda no navegador. A imagem não é enviada para nenhum servidor.
@@ -34,7 +35,6 @@ HTML, CSS e JavaScript puro. Hospedável de graça na Vercel ou no GitHub Pages.
 
 - [ ] Nomear as cores automaticamente ("laranja queimado", "azul petróleo")
 - [ ] Exportar a paleta como imagem PNG
-- [ ] Sugerir pares de cores com bom contraste entre si
 
 ---
 

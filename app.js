@@ -13,6 +13,7 @@ const els = {
   resultado: $("#resultado"),
   faixa: $("#faixa"),
   cores: $("#cores"),
+  pares: $("#pares"),
   codigo: $("#codigo"),
   copiarCodigo: $("#copiarCodigo"),
   abas: document.querySelectorAll(".abas button"),
@@ -43,6 +44,21 @@ function contraste(a, b) {
 
 const BRANCO = [255, 255, 255];
 const PRETO = [0, 0, 0];
+
+// Pares da paleta legíveis como texto e fundo, do maior contraste para o menor.
+function paresAcessiveis(paleta, minimo = 4.5) {
+  const pares = [];
+  paleta.forEach((a, i) => {
+    paleta.slice(i + 1).forEach((b) => {
+      const razao = contraste(a.rgb, b.rgb);
+      if (razao < minimo) return;
+      // a cor mais presente na imagem vira fundo
+      const [fundo, texto] = a.peso >= b.peso ? [a, b] : [b, a];
+      pares.push({ fundo, texto, razao });
+    });
+  });
+  return pares.sort((x, y) => y.razao - x.razao);
+}
 
 /* ---------- leitura da imagem ---------- */
 
@@ -143,8 +159,33 @@ function render() {
     })
     .join("");
 
+  renderPares();
   renderCodigo();
   els.resultado.hidden = false;
+}
+
+function renderPares() {
+  const pares = paresAcessiveis(paletaAtual).slice(0, 6);
+  if (pares.length === 0) {
+    els.pares.innerHTML = `<li class="sem-pares">Nenhum par desta paleta chega a 4.5:1. Tente aumentar o número de cores.</li>`;
+    return;
+  }
+  els.pares.innerHTML = pares
+    .map(({ fundo, texto, razao }) => {
+      // arredonda para baixo, para nunca mostrar um contraste maior que o real
+      const valor = (Math.floor(razao * 10) / 10).toFixed(1);
+      return `
+        <li>
+          <button type="button" style="background:${fundo.hex};color:${texto.hex}"
+            data-css="background: ${fundo.hex}; color: ${texto.hex};"
+            aria-label="Copiar CSS: texto ${texto.hex} sobre fundo ${fundo.hex}, contraste ${valor} para 1">
+            <strong>Aa</strong>
+            <span>${texto.hex.toUpperCase()} em ${fundo.hex.toUpperCase()}</span>
+            <span>${valor}:1 ${razao >= 7 ? "AAA" : "AA"}</span>
+          </button>
+        </li>`;
+    })
+    .join("");
 }
 
 function renderCodigo() {
@@ -262,6 +303,11 @@ els.exemplo.addEventListener("click", () => carregar(imagemExemplo()));
 els.cores.addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-hex]");
   if (btn) copiar(btn.dataset.hex, `${btn.dataset.hex.toUpperCase()} copiado`);
+});
+
+els.pares.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-css]");
+  if (btn) copiar(btn.dataset.css, "CSS do par copiado");
 });
 
 els.abas.forEach((aba) =>

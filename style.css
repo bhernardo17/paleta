@@ -100,6 +100,19 @@ main { max-width: 980px; margin: 0 auto; padding: 16px 24px 48px; width: 100%; f
 .selo.ok { background: #e3f6e8; border-color: #b5e2c1; color: #1d6b35; }
 .selo.nao { background: #fbe9e6; border-color: #f0c2b8; color: #8a2b17; }
 
+.combinacoes h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.combinacoes p { margin: 4px 0 14px; color: var(--suave); font-size: 15px; }
+.pares { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.pares button {
+  font: inherit; text-align: left; cursor: copy;
+  display: grid; gap: 4px; width: 100%; padding: 16px;
+  border: 1px solid var(--linha); border-radius: var(--raio);
+}
+.pares button:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+.pares strong { font-size: 34px; line-height: 1; }
+.pares span { font-family: var(--mono); font-size: 13px; }
+.sem-pares { color: var(--suave); }
+
 .exportar { background: var(--tinta); color: var(--fundo); border-radius: var(--raio); padding: 16px; display: grid; gap: 12px; }
 .abas { display: flex; gap: 6px; }
 .abas button {

@@ -212,6 +212,10 @@ function processar() {
   if (!imagemAtual) return;
   const pixels = amostrarPixels(imagemAtual);
   paletaAtual = kmeans(pixels, +els.qtd.value).map((c) => ({ ...c, hex: paraHex(c.rgb) }));
+  if (paletaAtual.length === 0) {
+    els.resultado.hidden = true;
+    return avisar("Essa imagem é toda transparente");
+  }
   render();
 }
 

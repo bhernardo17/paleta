@@ -2,6 +2,8 @@
 
 Extraia as cores de qualquer imagem e leve direto para o código.
 
+![Paleta com os pares de cores acessíveis](docs/pares-acessiveis.jpg)
+
 Suba (ou cole com `Ctrl+V`) uma imagem e a Paleta devolve as cores dominantes com:
 
 - **HEX e RGB** de cada cor, com um clique para copiar
